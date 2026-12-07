@@ -25,7 +25,7 @@ Los puntos donde Claude se detiene a esperar aprobación son: (a) pregunta/hipó
 | Skill | Para qué sirve |
 |---|---|
 | `intake` | Inicia un artículo: entrevista sobre el material existente, crea el proyecto e ingiere lo que ya hay |
-| `lit-search` | Búsqueda de literatura con Undermind, tabla de evidencia y `refs.bib` verificado por DOI |
+| `lit-search` | Búsqueda de literatura (Undermind, OpenAlex, PubMed/Europe PMC y exportaciones RIS de bases institucionales), tabla de evidencia y `refs.bib` verificado por DOI en OpenAlex y Crossref |
 | `analyze-data` | Auditoría de datos, plan de análisis, scripts reproducibles y cifras para el manuscrito |
 | `draft-intro` | Introducción en embudo, solo con la tabla de evidencia aprobada |
 | `draft-methods` | Método con sus apartados (diseño, participantes, instrumentos, procedimiento, análisis, ética…) |
@@ -43,6 +43,7 @@ ResearchAI/
 ├── README.md
 ├── .claude/skills/        # Skills del proyecto (ver tabla anterior)
 │   └── analyze-data/metodos/   # Módulos por técnica de análisis
+├── tools/                 # Scripts de literatura (solo Python estándar, ver abajo)
 ├── templates/
 │   ├── status.md          # Plantilla de estado de un artículo
 │   └── manuscript/        # Quarto, estilos de cita APA 7 y Vancouver/NLM, glosario es-en
@@ -64,6 +65,21 @@ projects/<articulo>/
 └── refs.bib         # Referencias verificadas
 ```
 
+## Herramientas de literatura (`tools/`)
+
+Scripts de Python 3 sin dependencias externas, que `lit-search` ejecuta. Cada uno imprime en stderr la URL de consulta y la fecha, para registrar la búsqueda (PRISMA-S).
+
+| Script | Qué hace |
+|---|---|
+| `openalex.py` | `search` (búsqueda con filtros de año e idioma), `cited-by` y `refs` (seguimiento de citas), `verify` (DOI, retractación, acceso abierto) |
+| `pubmed.py` | `pubmed` (sintaxis PubMed/MeSH), `epmc` (Europe PMC, incluye preprints) y `fetch` (registros por PMID) |
+| `crossref.py` | `verify` (DOI y avisos de retractación o corrección) y `bibtex` (entrada oficial para `refs.bib`) |
+| `import_ris.py` | Importa exportaciones RIS de PsycInfo, Scopus, Web of Science, CINAHL, Embase, etc., y quita duplicados |
+
+**Bases de la universidad.** Claude no inicia sesión en portales institucionales ni guarda credenciales: sus licencias prohíben la extracción automatizada. El investigador busca en el portal, exporta en RIS y Claude importa y verifica los resultados.
+
+**Variables de entorno opcionales** (nunca en archivos del proyecto): `OPENALEX_MAILTO`, `CROSSREF_MAILTO` y `NCBI_MAILTO` (correo para la cola prioritaria de cada servicio) y `NCBI_API_KEY` (más cuota en PubMed).
+
 ## Uso
 
 Instalación paso a paso (macOS y Windows): [INSTALACION.md](INSTALACION.md).
@@ -72,7 +88,7 @@ Instalación paso a paso (macOS y Windows): [INSTALACION.md](INSTALACION.md).
 2. Para empezar un artículo nuevo, pídele a Claude que use la skill `intake` (o retoma uno existente: Claude siempre lee primero `projects/<articulo>/status.md`).
 3. Responde a la entrevista sobre qué material ya existe por sección; Claude trabaja **solo en lo que falta**.
 4. Revisa y aprueba en cada punto de aprobación.
-5. Pide cada etapa por su skill: `lit-search` (requiere el conector de Undermind), `analyze-data`, `draft-intro`, `draft-methods`, `draft-results-discussion`, `review-manuscript` y, al final, `translate-manuscript`.
+5. Pide cada etapa por su skill: `lit-search` (usa Undermind y los scripts de `tools/`), `analyze-data`, `draft-intro`, `draft-methods`, `draft-results-discussion`, `review-manuscript` y, al final, `translate-manuscript`.
 6. Para generar el manuscrito: `quarto render manuscrito-es.qmd --to docx` desde `projects/<articulo>/manuscript/`. Para cambiar de APA 7 a Vancouver, edita `csl:` en `_quarto.yml`.
 
 ## Sobre la carpeta `projects/`
@@ -82,6 +98,6 @@ El contenido de `projects/` **no se sube a GitHub** (ver `.gitignore`): contiene
 ## Requisitos
 
 - [Claude Code](https://claude.com/claude-code)
-- Conector de Undermind (para la búsqueda de literatura)
+- Conector de Undermind (búsqueda profunda de literatura) y conexión a internet para los scripts de `tools/` (OpenAlex, PubMed, Crossref; gratuitos, sin clave)
 - [Quarto](https://quarto.org) (incluye Pandoc) para generar el manuscrito en Word
 - Python y/o R para los análisis de cada proyecto (según lo que se defina en su plan de análisis). SEM y redes psicométricas se hacen sobre todo en R
