@@ -19,6 +19,17 @@ Usa la skill `intake`. Pregunta qué material existe por sección y trabaja **so
 6. **Material del usuario primero.** Si el investigador ya tiene borradores, análisis o artículos, intégralos y respeta su voz; no los reescribas desde cero salvo que lo pida.
 7. **Uso de IA.** Recuerda revisar la política de la revista objetivo y declarar el uso de IA cuando se requiera.
 
+## Privacidad de datos de pacientes
+- Los datos de salud son sensibles. **No leas ni cargues columnas con nombre, domicilio u otros identificadores.** Si la base los trae, pide al investigador una copia desidentificada (sin nombre ni domicilio, con ID anónimo) antes de usarla.
+- Esta carpeta está en OneDrive (se sincroniza con la nube): solo guarda en `data/` bases desidentificadas. La base original con identificadores queda fuera del proyecto.
+- Para publicar, confirma con el investigador la aprobación del comité de ética (o dictamen de exención) y el consentimiento informado.
+
+## Manuscrito (Quarto)
+- Cada artículo tiene `manuscript/` con `_quarto.yml`, `manuscrito-es.qmd` y `csl/` (`apa.csl` = APA 7; `vancouver-nlm.csl` = NLM/Vancouver). Para cambiar de estilo, edita `csl:` en `_quarto.yml`.
+- Renderizar: `& "C:\Program Files\Quarto\bin\quarto.exe" render manuscrito-es.qmd --to docx` (Quarto no quedó en el PATH de las sesiones ya abiertas).
+- Citas con `[@clave]` usando las claves de `refs.bib`. `refs.bib` se genera desde DOI verificados; no se edita a mano sin verificar.
+- Versión en inglés: se traduce desde el español al final (skill `translate-manuscript`, pendiente), con glosario fijo y las mismas claves de cita.
+
 ## Convenciones
 - Estilo de citas, revista objetivo e idioma: ver `status.md`.
 - Los borradores van en `drafts/` con un archivo por sección (`01_introduccion.md`, `02_metodo.md`, ...).
