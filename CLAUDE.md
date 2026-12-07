@@ -24,9 +24,15 @@ Usa la skill `intake`. Pregunta qué material existe por sección y trabaja **so
 - Esta carpeta está en OneDrive (se sincroniza con la nube): solo guarda en `data/` bases desidentificadas. La base original con identificadores queda fuera del proyecto.
 - Para publicar, confirma con el investigador la aprobación del comité de ética (o dictamen de exención) y el consentimiento informado.
 
+## Valores por defecto (editables por proyecto en `status.md`)
+- Idioma del manuscrito: español, con versión en inglés al final (skill `translate-manuscript`).
+- Estilo de citas: APA 7 o Vancouver/NLM, según la revista.
+- Formato: Quarto + `refs.bib` + CSL (no LaTeX), exportando a Word.
+- Autonomía: copiloto con puntos de aprobación.
+
 ## Manuscrito (Quarto)
 - Cada artículo tiene `manuscript/` con `_quarto.yml`, `manuscrito-es.qmd` y `csl/` (`apa.csl` = APA 7; `vancouver-nlm.csl` = NLM/Vancouver). Para cambiar de estilo, edita `csl:` en `_quarto.yml`.
-- Renderizar: `& "C:\Program Files\Quarto\bin\quarto.exe" render manuscrito-es.qmd --to docx` (Quarto no quedó en el PATH de las sesiones ya abiertas).
+- Renderizar: `quarto render manuscrito-es.qmd --to docx`. Si `quarto` no está en el PATH (por ejemplo en una sesión abierta antes de instalarlo), usa la ruta completa; en Windows suele ser `C:\Program Files\Quarto\bin\quarto.exe`.
 - Citas con `[@clave]` usando las claves de `refs.bib`. `refs.bib` se genera desde DOI verificados; no se edita a mano sin verificar.
 - Versión en inglés: se traduce desde el español al final (skill `translate-manuscript`, pendiente), con glosario fijo y las mismas claves de cita.
 

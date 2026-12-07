@@ -12,7 +12,16 @@ description: Redacta la sección de Método a partir de documentos reales del pr
 - Borradores previos del investigador.
 
 ## Subsecciones habituales (adapta a la guía)
-Diseño y contexto · Participantes y muestreo (criterios, tamaño de muestra y su justificación, periodo y lugar) · Instrumento (origen de cada apartado, número de ítems, formato de respuesta, puntuación) · Procedimiento de recolección · Procedimiento de validación (qué se hizo y en qué orden) · Análisis estadístico (software y versión, métodos, criterios) · Aspectos éticos.
+1. **Diseño y contexto** del estudio (tipo, guía de reporte seguida, periodo y lugar).
+2. **Participantes y muestreo:** población, criterios de inclusión y exclusión, tamaño de muestra y su justificación, reclutamiento.
+3. **Instrumentos y medidas:** origen de cada apartado, número de ítems, formato de respuesta, puntuación, variables sociodemográficas y clínicas.
+4. **Procedimiento** de recolección de datos (quién, cómo, dónde, modalidad).
+5. **Procedimiento de validación** (si aplica): qué se hizo y en qué orden.
+6. **Análisis de datos:** software y versiones, tratamiento de faltantes y de ítems inversos, y cada técnica descrita con lo que pide su módulo en `.claude/skills/analyze-data/metodos/` (sección "Qué debe aparecer en Método"). Si se usaron varias técnicas, una subsección por técnica.
+7. **Consideraciones éticas:** comité, consentimiento informado, confidencialidad y manejo de datos personales.
+8. **Disponibilidad de datos y uso de IA**, si la revista lo pide.
+
+Omite o fusiona apartados que la guía de reporte o la revista no requieran; no rellenes con texto genérico.
 
 ## Reglas
 - **Solo lo documentado.** Si el investigador dice "validado" pero no hay evidencia del proceso (jueces, piloto, muestra), escribe `[DECISIÓN] describir proceso de validación` y no lo inventes ni lo insinúes.
