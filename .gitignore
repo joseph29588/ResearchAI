@@ -1,0 +1,41 @@
+# --- Proyectos de investigación (datos, borradores y manuscritos inéditos) ---
+# Se ignora todo el contenido de projects/, salvo el marcador que conserva la carpeta.
+projects/*
+!projects/.gitkeep
+
+# --- Configuración local de Claude Code / editor ---
+.claude/settings.local.json
+.vscode/
+
+# --- Secretos ---
+.env
+.env.*
+*.key
+*.pem
+
+# --- Datos y archivos pesados en cualquier ubicación ---
+*.csv
+*.xlsx
+*.xls
+*.sav
+*.dta
+*.rds
+*.RData
+*.zip
+
+# --- Python / R / Jupyter ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.Rhistory
+.Rproj.user/
+
+# --- Archivos temporales y del sistema ---
+~$*
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
