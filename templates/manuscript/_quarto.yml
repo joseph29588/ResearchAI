@@ -1,0 +1,6 @@
+# Configuración compartida del manuscrito (español e inglés).
+# Para cambiar el estilo de citas: csl/apa.csl (APA 7) o csl/vancouver-nlm.csl (Vancouver/NLM).
+bibliography: ../refs.bib
+csl: csl/apa.csl
+format:
+  docx: default

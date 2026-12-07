@@ -1,0 +1,31 @@
+---
+title: "<TÍTULO DEL ARTÍCULO>"
+lang: es
+---
+
+<!-- Versión base en español. Cada sección se rellena con su skill; las cifras provienen de ../analysis/. -->
+
+## Resumen
+
+[PENDIENTE]
+
+## Introducción
+
+[PENDIENTE: skill `draft-intro`, apoyada en ../literature/evidence.md]
+
+## Método
+
+[PENDIENTE: skill `draft-methods`. Requiere confirmar proceso de validación, muestra y consentimiento/ética]
+
+## Resultados
+
+[PENDIENTE: depende del análisis en ../analysis/]
+
+## Discusión
+
+[PENDIENTE]
+
+## Referencias
+
+::: {#refs}
+:::

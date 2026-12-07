@@ -22,6 +22,8 @@ projects/*
 *.rds
 *.RData
 *.zip
+# Excepción: glosario de plantilla (no son datos)
+!templates/manuscript/glosario.csv
 
 # --- Python / R / Jupyter ---
 __pycache__/
