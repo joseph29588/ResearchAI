@@ -19,7 +19,7 @@
 Diagrama del modelo final, cargas estandarizadas, coeficientes estructurales con IC, R² de endógenas, N, estimador, tratamiento de faltantes, modificaciones y su justificación.
 
 ## Software
-R: `lavaan`, `semTools`. Python: `semopy` (menos completo, sobre todo para ordinales e invarianza). R no estaba instalado al 2026-12-07: pedir permiso antes de instalar.
+R: `lavaan`, `semTools`. Python: `semopy` (menos completo, sobre todo para ordinales e invarianza). Comprueba si R está instalado; si no, pide permiso antes de instalarlo.
 
 ## Qué debe aparecer en Método
 Modelo y justificación teórica, estrategia de dos pasos, estimador y por qué, tratamiento de ordinales y faltantes, índices de ajuste y criterios citados, política de modificaciones, invarianza si aplica, software y versiones.

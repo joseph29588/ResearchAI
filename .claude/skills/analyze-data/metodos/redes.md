@@ -17,7 +17,7 @@ Cuando la pregunta es sobre **interrelaciones** entre ítems, síntomas o variab
 Pruebas de comparación de redes (permutación) con tamaños de muestra adecuados en cada grupo; reporta diferencias de estructura global y de aristas, y corrige la multiplicidad.
 
 ## Software
-R: `bootnet`, `qgraph`, `mgm`, `NetworkComparisonTest`. Python tiene opciones limitadas: se recomienda R (no instalado al 2026-12-07; pedir permiso).
+R: `bootnet`, `qgraph`, `mgm`, `NetworkComparisonTest`. Python tiene opciones limitadas: se recomienda R (comprueba si está instalado; si no, pide permiso antes de instalarlo).
 
 ## Qué debe aparecer en Método
 Tipo de correlación y de modelo, regularización y criterio de selección, tratamiento de ordinales y faltantes, procedimientos de bootstrap y número de remuestreos, métricas de centralidad, comparación de redes si aplica, software y versiones.
